@@ -22,30 +22,18 @@ class ReminderCog(commands.Cog):
             day_of_week="tue,fri"
         )
 
-
-        self.bot.schedule_task(
-            self.test,
-            hour='16',
-            minute="30"
-        )
-
-
     async def remind_brownie(self):
         """
         Twice daily, 10:00 and 22:00
         """
-        await self.bot.send_message("BROWN")
+        await self.bot.send_message("<:brownie:1583373873280196690>")
 
 
     async def remind_cookie(self):
         """
         Tues and Fri, 10:00
         """
-        await self.bot.send_message("COOK")
-
-    async def test(self):
-        await self.bot.send_message("hello from tmux session!")
-
+        await self.bot.send_message("<:quarter_cookie:1583373303278473246> (with food)")
 
 async def setup(bot: BrownieBot):
     """
