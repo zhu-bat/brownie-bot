@@ -25,9 +25,10 @@ class ReminderCog(commands.Cog):
 
         self.bot.schedule_task(
             self.test,
-            hour='15',
-            minute="56"
+            hour='16',
+            minute="30"
         )
+
 
     async def remind_brownie(self):
         """
@@ -43,7 +44,7 @@ class ReminderCog(commands.Cog):
         await self.bot.send_message("COOK")
 
     async def test(self):
-        await self.bot.send_message("POOO")
+        await self.bot.send_message("hello from tmux session!")
 
 
 async def setup(bot: BrownieBot):
