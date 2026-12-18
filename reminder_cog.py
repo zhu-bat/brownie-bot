@@ -1,7 +1,3 @@
-from datetime import datetime, timezone
-
-import discord
-from discord import app_commands
 from discord.ext import commands
 
 from bot import BrownieBot
@@ -37,7 +33,7 @@ class ReminderCog(commands.Cog):
 
 async def setup(bot: BrownieBot):
     """
-    Sets up the CoreCog and adds it to the bot.
+    Sets up the ReminderCog and adds it to the bot.
 
     Args:
         bot (BrownieBot): The bot instance.

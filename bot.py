@@ -142,7 +142,8 @@ class BrownieBot(commands.Bot):
 
 cogs = [
     "core_cog",
-    "reminder_cog"
+    "reminder_cog",
+    "counter_cog"
 ]
 
 
