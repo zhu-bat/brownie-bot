@@ -5,19 +5,63 @@ from discord import app_commands
 from discord.ext import commands
 from discord.ext import commands
 
+import math
+
 from bot import BrownieBot
+
+
+# U+2070, U+00B9, U+00B2, U+00B3, U+2074–U+2079
+superscripts = {
+    '0': "\u2070",
+    '1': "\u00B9",
+    '2': "\u00B2",
+    '3': "\u00B3",
+    '4': "\u2074",
+    '5': "\u2075",
+    '6': "\u2076",
+    '7': "\u2077",
+    '8': "\u2078",
+    '9': "\u2079",
+    '.': "\u00B7" 
+}
 
 class CounterCog(commands.Cog):
     def __init__(self, bot: BrownieBot):
         self.bot = bot
 
+        self.bot.schedule_task(
+            self.check_day,
+            hour='10'
+        )
 
-    # @app_commands.command(name="days", description="Gets days as a power of 2.")
-    # async def days(self, interaction: discord.Interaction):
-    #     day0 = datetime(2026, 12, 15, 22)
-    #     now = datetime.now()
+    def get_days(self):
+        day0 = datetime(2026, 12, 15)
+        now = datetime.now()
+        return (now - day0) // timedelta(days=1)
 
-    #     time = (now - day0).total_days()
+    async def check_day(self):
+        days = self.get_days
+        if (days & (days-1) == 0):
+            self.celebrate()
+
+    async def celebrate(self):
+        days = self.get_days()
+        await self.bot.send_message(f"HAPPY 2{"".join([superscripts[x] for x in str(int(math.log2(days)))])}!!!")
+
+    
+    @app_commands.command(name="days", description="Gets days as a power of 2.")
+    async def days(self, interaction: discord.Interaction):
+
+        days = self.get_days()
+
+        power = math.log2(days)
+
+        if ((days & (days-1)) == 0):
+            power = int(power)
+
+        await interaction.response.send_message(f"No. days: 2{"".join([superscripts[x] for x in str(power)])}")
+            
+
 
     @app_commands.command(name="brownies", description="Gets the number of brownies eaten.")
     async def brownies(self, interaction: discord.Interaction):
