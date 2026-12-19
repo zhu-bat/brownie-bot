@@ -39,43 +39,13 @@ class CounterCog(commands.Cog):
         now = datetime.now()
         return (now - day0) // timedelta(days=1)
 
-    async def check_day(self):
-        days = self.get_days
-        if (days & (days-1) == 0):
-            self.celebrate()
-
-    async def celebrate(self):
-        days = self.get_days()
-        await self.bot.send_message(f"HAPPY 2{"".join([superscripts[x] for x in str(int(math.log2(days)))])}!!!")
-
-    
-    @app_commands.command(name="days", description="Gets days as a power of 2.")
-    async def days(self, interaction: discord.Interaction):
-
-        days = self.get_days()
-
-        power = math.log2(days)
-
-        if ((days & (days-1)) == 0):
-            power = int(power)
-
-        await interaction.response.send_message(f"No. days: 2{"".join([superscripts[x] for x in str(power)])}")
-            
-
-
-    @app_commands.command(name="brownies", description="Gets the number of brownies eaten.")
-    async def brownies(self, interaction: discord.Interaction):
+    def get_brownies(self):
         day0 = datetime(2026, 12, 15, 22)
         now = datetime.now()
-
-        brownies = (now - day0) // timedelta(hours=12) + 1
-
-        message = "<:brownie:1583373873280196690>" * brownies
-        await interaction.response.send_message(message)
+        return (now - day0) // timedelta(hours=12) + 1
 
 
-    @app_commands.command(name="cookies", description="Gets the number of cookies eaten.")
-    async def cookies(self, interaction: discord.Interaction):
+    def get_cookies(self):
         day0 = datetime(2026, 12, 15, 10)
         now = datetime.now()
 
@@ -87,8 +57,76 @@ class CounterCog(commands.Cog):
         n = 2 * whole_weeks + 1 + (weeks - whole_weeks > 0.43)
 
         cookies = n // 4
-
         quarters = n % 4
+
+        return cookies, quarters
+
+
+    async def check_day(self):
+        days = self.get_days
+        if (days & (days-1) == 0):
+            await self.celebrate()
+
+    async def celebrate(self):
+        days = self.get_days()
+        await self.bot.send_message(f"HAPPY 2{"".join([superscripts[x] for x in str(int(math.log2(days)))])}!!!")
+
+    @app_commands.command(name="stats", description="statesticles")
+    async def stats(self, interaction: discord.Interaction):
+
+        days = self.get_days()
+
+        power = math.log2(days)
+
+        if ((days & (days-1)) == 0):
+            power = int(power)
+
+        brownies = self.get_brownies()
+
+        cookies, quarters = self.get_cookies()
+
+        await interaction.response.send_message(f"No. days:                2{"".join([superscripts[x] for x in str(power)])}\n"
+                                                + f"No. <:brownie:1583373873280196690> eaten:       {brownies}\n"
+                                                + f"No. <:whole_cookie:1583373382253027390> eaten:       {cookies + 0.25*quarters}")
+    
+    @app_commands.command(name="days", description="Gets days as a power of 2.")
+    async def days(self, interaction: discord.Interaction):
+
+        days = self.get_days()
+
+        power = math.log2(days)
+
+        if ((days & (days-1)) == 0):
+            power = int(power)
+
+        await interaction.response.send_message(f"Total days: 2{"".join([superscripts[x] for x in str(power)])}")
+            
+
+    async def send_brownies(self, n, interaction: discord.Interaction):
+        message = "<:brownie:1583373873280196690>" * n
+        await interaction.followup.send(message)
+
+
+    @app_commands.command(name="brownies", description="Gets the number of brownies eaten.")
+    async def brownies(self, interaction: discord.Interaction):
+
+        brownies = self.get_brownies()
+
+        await interaction.response.send_message(f"No. <:brownie:1583373873280196690> eaten: {brownies}")
+
+        for i in range(brownies // 66):
+           await self.send_brownies(66, interaction)
+
+        await self.send_brownies(brownies % 66, interaction)
+
+        
+
+    @app_commands.command(name="cookies", description="Gets the number of cookies eaten.")
+    async def cookies(self, interaction: discord.Interaction):
+
+        cookies, quarters = self.get_cookies()
+
+        await interaction.response.send_message(f"No. <:whole_cookie:1583373382253027390> eaten: {cookies + 0.25*quarters}")
 
         message = "<:whole_cookie:1583373382253027390>" * cookies
 
@@ -96,7 +134,8 @@ class CounterCog(commands.Cog):
 
         message += emojis[quarters]
 
-        await interaction.response.send_message(message)
+        
+        await interaction.followup.send(message)
 
     # async def powers(self):
     #     day0 = datetime(2026, 12, 15, 22)

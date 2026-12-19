@@ -22,14 +22,16 @@ class ReminderCog(commands.Cog):
         """
         Twice daily, 10:00 and 22:00
         """
-        await self.bot.send_message("<:brownie:1583373873280196690>")
+        await self.bot.send_message("<@344731282095472641> "
+            + "<:brownie:1583373873280196690>")
 
 
     async def remind_cookie(self):
         """
         Tues and Fri, 10:00
         """
-        await self.bot.send_message("<:quarter_cookie:1583373303278473246> (with food)")
+        await self.bot.send_message("<@344731282095472641> "
+            + "<:quarter_cookie:1583373303278473246> (with food)")
 
 async def setup(bot: BrownieBot):
     """
