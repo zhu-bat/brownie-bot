@@ -85,9 +85,21 @@ class CounterCog(commands.Cog):
 
         cookies, quarters = self.get_cookies()
 
-        await interaction.response.send_message(f"No. days:                2{"".join([superscripts[x] for x in str(power)])}\n"
-                                                + f"No. <:brownie:1583373873280196690> eaten:       {brownies}\n"
-                                                + f"No. <:whole_cookie:1583373382253027390> eaten:       {cookies + 0.25*quarters}")
+        embed = discord.Embed(
+            title="Statesticles",
+            description="poo bum poo",
+            color=discord.Color.orange(),
+        )
+        embed.add_field(name="No. days", value=f"2{"".join([superscripts[x] for x in str(round(power, 4))])}")
+        embed.add_field(name="No. <:brownie:1583373873280196690> eaten", value=f"{brownies}")
+        embed.add_field(name="No. <:whole_cookie:1583373382253027390> eaten", value=f"{cookies + 0.25*quarters}")
+        embed.set_footer(text="Yummers")
+
+        await interaction.response.send_message(embed=embed)
+
+        # await interaction.response.send_message(f"No. days:                2{"".join([superscripts[x] for x in str(power)])}\n"
+        #                                         + f"No. <:brownie:1583373873280196690> eaten:       {brownies}\n"
+        #                                         + f"No. <:whole_cookie:1583373382253027390> eaten:       {cookies + 0.25*quarters}")
     
     @app_commands.command(name="days", description="Gets days as a power of 2.")
     async def days(self, interaction: discord.Interaction):
@@ -99,7 +111,7 @@ class CounterCog(commands.Cog):
         if ((days & (days-1)) == 0):
             power = int(power)
 
-        await interaction.response.send_message(f"Total days: 2{"".join([superscripts[x] for x in str(power)])}")
+        await interaction.response.send_message(f"Total days: 2{"".join([superscripts[x] for x in str(round(power, 4))])}")
             
 
     async def send_brownies(self, n, interaction: discord.Interaction):
