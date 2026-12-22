@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import discord
 from discord import app_commands
@@ -35,21 +36,21 @@ class CounterCog(commands.Cog):
         )
 
     def get_days(self):
-        day0 = datetime(2026, 12, 15)
-        now = datetime.now()
+        day0 = datetime(2026, 12, 15, tzinfo=ZoneInfo("Australia/Brisbane"))
+        now = datetime.now(tz=ZoneInfo("Australia/Brisbane"))
         return (now - day0) // timedelta(days=1)
 
     def get_brownies(self):
-        day0 = datetime(2026, 12, 15, 22)
-        now = datetime.now()
+        day0 = datetime(2026, 12, 15, 22, tzinfo=ZoneInfo("Australia/Brisbane"))
+        now = datetime.now(tz=ZoneInfo("Australia/Brisbane"))
         print(day0)
         print(now)
         return (now - day0) // timedelta(hours=12) + 1
 
 
     def get_cookies(self):
-        day0 = datetime(2026, 12, 15, 10)
-        now = datetime.now()
+        day0 = datetime(2026, 12, 15, 10, tzinfo=ZoneInfo("Australia/Brisbane"))
+        now = datetime.now(tz=ZoneInfo("Australia/Brisbane"))
 
         weeks = (now - day0) / timedelta(weeks=1)
         whole_weeks = int(weeks)
