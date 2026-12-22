@@ -43,8 +43,6 @@ class CounterCog(commands.Cog):
     def get_brownies(self):
         day0 = datetime(2026, 12, 15, 22, tzinfo=ZoneInfo("Australia/Brisbane"))
         now = datetime.now(tz=ZoneInfo("Australia/Brisbane"))
-        print(day0)
-        print(now)
         return (now - day0) // timedelta(hours=12) + 1
 
 
@@ -119,13 +117,14 @@ class CounterCog(commands.Cog):
 
     async def send_brownies(self, n, interaction: discord.Interaction):
         message = "<:brownie:1583373873280196690>" * n
-        await interaction.followup.send(message)
+        await interaction.channel.send(message)
 
 
     @app_commands.command(name="brownies", description="Gets the number of brownies eaten.")
     async def brownies(self, interaction: discord.Interaction):
 
         brownies = self.get_brownies()
+        brownies = 120
 
         await interaction.response.send_message(f"No. <:brownie:1583373873280196690> eaten: {brownies}")
 
@@ -150,7 +149,7 @@ class CounterCog(commands.Cog):
         message += emojis[quarters]
 
         
-        await interaction.followup.send(message)
+        await interaction.channel.send(message)
 
     # async def powers(self):
     #     day0 = datetime(2026, 12, 15, 22)
