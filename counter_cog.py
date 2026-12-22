@@ -91,7 +91,7 @@ class CounterCog(commands.Cog):
             description="poo bum poo",
             color=discord.Color.orange(),
         )
-        embed.add_field(name="No. days", value=f"2{"".join([superscripts[x] for x in str(round(power, 4))])}")
+        embed.add_field(name="No. days", value=f"2{"".join([superscripts[x] for x in str(round(power, 2))])}")
         embed.add_field(name="No. <:brownie:1583373873280196690> eaten", value=f"{brownies}")
         embed.add_field(name="No. <:whole_cookie:1583373382253027390> eaten", value=f"{cookies + 0.25*quarters}")
         embed.set_footer(text="Yummers")
@@ -112,7 +112,7 @@ class CounterCog(commands.Cog):
         if ((days & (days-1)) == 0):
             power = int(power)
 
-        await interaction.response.send_message(f"Total days: 2{"".join([superscripts[x] for x in str(round(power, 4))])}")
+        await interaction.response.send_message(f"Total days: 2{"".join([superscripts[x] for x in str(round(power, 2))])}")
             
 
     async def send_brownies(self, n, interaction: discord.Interaction):
@@ -124,7 +124,6 @@ class CounterCog(commands.Cog):
     async def brownies(self, interaction: discord.Interaction):
 
         brownies = self.get_brownies()
-        brownies = 120
 
         await interaction.response.send_message(f"No. <:brownie:1583373873280196690> eaten: {brownies}")
 
