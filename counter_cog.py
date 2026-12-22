@@ -42,6 +42,8 @@ class CounterCog(commands.Cog):
     def get_brownies(self):
         day0 = datetime(2026, 12, 15, 22)
         now = datetime.now()
+        print(day0)
+        print(now)
         return (now - day0) // timedelta(hours=12) + 1
 
 
